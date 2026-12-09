@@ -22,3 +22,8 @@ export const CONTRACT_TYPES = ['CDI', 'CDD', 'Stage', 'Alternance', 'Freelance']
 export const EXPERIENCE_LEVELS = ['Aucune', 'Débutant accepté', '1 à 2 ans', '2 à 4 ans', '5 ans et plus'];
 export const EDUCATION_LEVELS = ['Bac+2/3', 'Bac+4/5', 'Bac+5', 'Doctorat'];
 export const INTERVIEW_FORMATS = ['Visio', 'Présentiel', 'Téléphone'];
+
+export const DOCUMENT_CATEGORY_LABEL: Record<string, string> = {
+  POLICY: 'Politique de recrutement', JOB_DESCRIPTION: 'Description de poste', INTERVIEW_GUIDE: 'Guide d\'entretien',
+  PROCEDURE: 'Procédure', SKILLS_FRAMEWORK: 'Référentiel de compétences', OTHER: 'Autre'
+};

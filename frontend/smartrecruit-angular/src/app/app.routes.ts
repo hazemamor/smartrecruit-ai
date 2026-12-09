@@ -18,6 +18,8 @@ export const routes: Routes = [
       { path: 'applications', loadComponent: () => import('./features/applications/applications.component').then(m => m.ApplicationsComponent) },
       { path: 'resumes', canActivate: [roleGuard('CANDIDATE')], loadComponent: () => import('./features/resumes/resumes.component').then(m => m.ResumesComponent) },
       { path: 'interviews', loadComponent: () => import('./features/interviews/interviews.component').then(m => m.InterviewsComponent) },
+      { path: 'assistant', canActivate: [roleGuard('ADMIN', 'RECRUITER')], loadComponent: () => import('./features/ai-assistant/ai-assistant.component').then(m => m.AiAssistantComponent) },
+      { path: 'documents', canActivate: [roleGuard('ADMIN', 'RECRUITER')], loadComponent: () => import('./features/ai-documents/hr-documents.component').then(m => m.HrDocumentsComponent) },
       { path: 'users', canActivate: [roleGuard('ADMIN')], loadComponent: () => import('./features/users/users.component').then(m => m.UsersComponent) }
     ]
   },

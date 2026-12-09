@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Application, ApplicationStatus, Dashboard, Interview, InterviewStatus, Job, JobRequest, Page, Resume, Role, User } from '../models';
+import { AiStatus, Application, ApplicationStatus, ChatMessage, ChatResponse, ChatSession, Dashboard, HrDocument, PendingAction, RagAnswer, Interview, InterviewStatus, Job, JobRequest, Page, Resume, Role, User } from '../models';
 
 type Query = Record<string, string | number | null | undefined>;
 
@@ -65,4 +65,22 @@ export class ApiService {
   users(q: Query = {}) { return this.http.get<Page<User>>('/api/users', { params: this.params(q) }); }
   createUser(body: { fullName: string; email: string; password: string; role: Role }) { return this.http.post<User>('/api/users', body); }
   updateUser(id: number, body: { fullName?: string; role?: Role; enabled?: boolean }) { return this.http.patch<User>(`/api/users/${id}`, body); }
+
+  // IA : agent, confirmation humaine, RAG (administrateurs et recruteurs)
+  aiStatus() { return this.http.get<AiStatus>('/api/ai/status'); }
+  aiChat(body: { sessionId: number | null; message: string }) { return this.http.post<ChatResponse>('/api/ai/chat', body); }
+  aiSessions() { return this.http.get<ChatSession[]>('/api/ai/sessions'); }
+  aiMessages(id: number) { return this.http.get<ChatMessage[]>(`/api/ai/sessions/${id}/messages`); }
+  aiDeleteSession(id: number) { return this.http.delete<void>(`/api/ai/sessions/${id}`); }
+  aiPendingActions() { return this.http.get<PendingAction[]>('/api/ai/actions'); }
+  aiConfirmAction(id: number) { return this.http.post<PendingAction>(`/api/ai/actions/${id}/confirm`, {}); }
+  aiCancelAction(id: number) { return this.http.post<PendingAction>(`/api/ai/actions/${id}/cancel`, {}); }
+  ragQuery(question: string) { return this.http.post<RagAnswer>('/api/ai/rag/query', { question }); }
+  hrDocuments() { return this.http.get<HrDocument[]>('/api/ai/documents'); }
+  uploadHrDocument(file: File, title: string, category: string, visibility: string) {
+    const fd = new FormData();
+    fd.append('file', file); fd.append('title', title); fd.append('category', category); fd.append('visibility', visibility);
+    return this.http.post<HrDocument>('/api/ai/documents', fd);
+  }
+  deleteHrDocument(id: number) { return this.http.delete<void>(`/api/ai/documents/${id}`); }
 }

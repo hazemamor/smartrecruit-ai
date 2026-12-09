@@ -25,6 +25,29 @@ spring:
       max-request-size: 6MB
   jackson:
     default-property-inclusion: non_null
+  # --- Phase 7 : fournisseur LLM configurable (API compatible OpenAI : OpenAI, Groq, OpenRouter, Ollama...) ---
+  ai:
+    retry:
+      max-attempts: 2             # évite d'attendre de longues minutes quand le fournisseur est en panne
+      backoff:
+        initial-interval: 1s
+    openai:
+      # Par défaut : Ollama local (gratuit). Voir .env.example pour Gemini ou OpenAI.
+      api-key: ${LLM_API_KEY:ollama}
+      base-url: ${LLM_BASE_URL:http://localhost:11434}
+      chat:
+        completions-path: ${LLM_CHAT_PATH:/v1/chat/completions}
+        options:
+          model: ${LLM_CHAT_MODEL:llama3.2}
+          temperature: ${LLM_TEMPERATURE:0.2}
+      embedding:
+        embeddings-path: ${LLM_EMBEDDINGS_PATH:/v1/embeddings}
+        options:
+          model: ${LLM_EMBEDDING_MODEL:nomic-embed-text}
+    vectorstore:
+      pgvector:
+        initialize-schema: false      # table vector_store créée par Flyway (V2)
+        distance-type: COSINE_DISTANCE
 
 management:
   endpoints:
@@ -52,3 +75,15 @@ app:
   admin:
     email: ${ADMIN_EMAIL:admin@smartrecruit.dev}
     password: ${ADMIN_PASSWORD:Admin#12345}
+  ai:
+    max-message-chars: 2000       # taille max d'un message utilisateur
+    requests-per-minute: 15       # limitation par utilisateur
+    max-tool-calls: 8             # appels d'outils max par requête
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:120}   # délai max d'un appel LLM (un modèle local sur CPU peut être lent)
+    history-messages: 10          # messages de contexte renvoyés au modèle
+    rag-top-k: 5
+    rag-min-score: 0.40           # similarité cosinus minimale ; sous ce seuil : « pas assez d'information »
+    chunk-chars: 1000
+    chunk-overlap: 150
+    max-doc-chars: 200000
+    pending-action-minutes: 30
