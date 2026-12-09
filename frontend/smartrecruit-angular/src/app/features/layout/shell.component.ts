@@ -64,6 +64,10 @@ export class ShellComponent {
     ];
     if (role === 'CANDIDATE') items.push({ path: '/resumes', label: 'Mes CV', icon: 'description' });
     items.push({ path: '/interviews', label: 'Entretiens', icon: 'event' });
+    if (role === 'ADMIN' || role === 'RECRUITER') {
+      items.push({ path: '/assistant', label: 'Assistant IA', icon: 'smart_toy' });
+      items.push({ path: '/documents', label: 'Documents RH', icon: 'library_books' });
+    }
     if (role === 'ADMIN') items.push({ path: '/users', label: 'Utilisateurs', icon: 'group' });
     return items;
   });
