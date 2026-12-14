@@ -46,6 +46,10 @@ services:
       LLM_EMBEDDINGS_PATH: ${LLM_EMBEDDINGS_PATH:-/v1/embeddings}
       LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
       AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-120}
+      # --- Matching ML (Phase 8) : service FastAPI ci-dessous ---
+      APP_ML_BASEURL: http://ml-service:8000
+      APP_ML_APIKEY: ${ML_API_KEY:-}
+      APP_ML_TIMEOUTSECONDS: ${ML_TIMEOUT_SECONDS:-20}
     # Permet aussi d'atteindre un Ollama installé sur la machine hôte : LLM_BASE_URL=http://host.docker.internal:11434
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -53,6 +57,22 @@ services:
       - "8081:8081"
     volumes:
       - ./storage:/data/storage
+
+  # --- Matching ML (Phase 8) : microservice Python / FastAPI / scikit-learn ---
+  # Le modèle (TF-IDF + évaluation) est entraîné pendant le build de l'image. Exposé en local uniquement (Swagger : /docs).
+  # Le backend démarre sans lui : si le service est arrêté, le matching renvoie une erreur contrôlée (503) et le reste fonctionne.
+  ml-service:
+    build: ./ml-service
+    container_name: smartrecruit-ml
+    restart: unless-stopped
+    environment:
+      ML_API_KEY: ${ML_API_KEY:-}
+      ML_WEIGHT_SKILLS: ${ML_WEIGHT_SKILLS:-}
+      ML_WEIGHT_EXPERIENCE: ${ML_WEIGHT_EXPERIENCE:-}
+      ML_WEIGHT_EDUCATION: ${ML_WEIGHT_EDUCATION:-}
+      ML_WEIGHT_PROJECTS: ${ML_WEIGHT_PROJECTS:-}
+    ports:
+      - "127.0.0.1:${ML_PORT:-8000}:8000"
 
   frontend:
     build: ./frontend/smartrecruit-angular

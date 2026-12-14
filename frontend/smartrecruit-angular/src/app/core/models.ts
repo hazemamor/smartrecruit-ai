@@ -57,3 +57,23 @@ export interface HrDocument {
   id: number; title: string; category: DocumentCategory; visibility: 'STAFF' | 'ADMIN'; originalName: string;
   sizeBytes: number; chunkCount: number; uploadedByName: string; createdAt: string;
 }
+
+// ---- Phase 8 : matching CV / offre (service ML) ----
+export interface MatchingCriterion {
+  key: string; label: string; weight: number; effectiveWeight?: number | null; value?: number | null;
+  contribution?: number | null; available: boolean; explanation: string;
+}
+export interface MatchingSkills { requiredMatched: string[]; requiredMissing: string[]; niceMatched: string[]; niceMissing: string[]; }
+export interface MatchingResult {
+  id: number; applicationId: number; candidateName: string; jobId: number; jobTitle: string;
+  score?: number | null; engine: string; modelVersion: string; computedAt: string;
+  criteria: MatchingCriterion[]; skills: MatchingSkills; textSimilarity?: number | null;
+  experienceYears?: number | null; requiredExperienceYears?: number | null;
+  educationDetected?: string | null; requiredEducation?: string | null;
+  limits: string[]; parameters: Record<string, unknown>;
+}
+export interface JobMatching { jobId: number; jobTitle: string; totalApplications: number; analyzed: number; results: MatchingResult[]; }
+export interface MlStatus {
+  reachable: boolean; engine?: string; modelVersion?: string; similarityReference?: number; tfidfFitted: boolean;
+  weights: Record<string, number>; metrics: Record<string, any>; notes: string[];
+}

@@ -66,6 +66,7 @@ export class ShellComponent {
     items.push({ path: '/interviews', label: 'Entretiens', icon: 'event' });
     if (role === 'ADMIN' || role === 'RECRUITER') {
       items.push({ path: '/assistant', label: 'Assistant IA', icon: 'smart_toy' });
+      items.push({ path: '/matching', label: 'Matching CV', icon: 'query_stats' });
       items.push({ path: '/documents', label: 'Documents RH', icon: 'library_books' });
     }
     if (role === 'ADMIN') items.push({ path: '/users', label: 'Utilisateurs', icon: 'group' });

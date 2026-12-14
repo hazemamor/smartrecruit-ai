@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { AiStatus, Application, ApplicationStatus, ChatMessage, ChatResponse, ChatSession, Dashboard, HrDocument, PendingAction, RagAnswer, Interview, InterviewStatus, Job, JobRequest, Page, Resume, Role, User } from '../models';
+import { AiStatus, Application, ApplicationStatus, ChatMessage, ChatResponse, ChatSession, Dashboard, HrDocument, PendingAction, RagAnswer, Interview, InterviewStatus, Job, JobMatching, JobRequest, MatchingResult, MlStatus, Page, Resume, Role, User } from '../models';
 
 type Query = Record<string, string | number | null | undefined>;
 
@@ -83,4 +83,10 @@ export class ApiService {
     return this.http.post<HrDocument>('/api/ai/documents', fd);
   }
   deleteHrDocument(id: number) { return this.http.delete<void>(`/api/ai/documents/${id}`); }
+
+  // Matching CV / offre (service ML, administrateurs et recruteurs)
+  mlStatus() { return this.http.get<MlStatus>('/api/ai/ml/status'); }
+  matchJob(jobId: number) { return this.http.post<JobMatching>(`/api/ai/match/job/${jobId}`, {}); }
+  jobRanking(jobId: number) { return this.http.get<JobMatching>(`/api/ai/matching/job/${jobId}`); }
+  matchApplication(applicationId: number) { return this.http.post<MatchingResult>('/api/ai/match', { applicationId }); }
 }

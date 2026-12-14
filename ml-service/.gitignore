@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Artefacts régénérés par `python -m training.train` (l'image Docker les produit au build)
+model/*.joblib
