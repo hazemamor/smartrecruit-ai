@@ -1,0 +1,130 @@
+{
+  "engine": "weighted-tfidf",
+  "serviceVersion": "1.0.0",
+  "datasetHash": "3b121c7ead3071e77b35f49c60732864fdffe1c60cf93a2978e02dab19ef6479",
+  "trainedAt": "2026-12-12T01:21:51Z",
+  "similarityReference": 0.121,
+  "weights": {
+    "SKILLS": 0.5,
+    "EXPERIENCE": 0.25,
+    "EDUCATION": 0.15,
+    "PROJECTS": 0.1
+  },
+  "suggestedWeights": {
+    "SKILLS": 0.79,
+    "EXPERIENCE": 0.146,
+    "EDUCATION": 0.016,
+    "PROJECTS": 0.047
+  },
+  "sklearnVersion": "1.10.0",
+  "dataset": {
+    "file": "synthetic_matching.csv",
+    "rows": 960,
+    "jobs": 120,
+    "synthetic": true,
+    "relevantThreshold": 60,
+    "evaluationSplit": "par offre (75 % / 25 %)"
+  },
+  "metricsSummary": {
+    "tfidf_cosine": {
+      "mae": 15.81,
+      "rmse": 18.95,
+      "spearman": 0.709,
+      "precision": 0.686,
+      "recall": 0.868,
+      "f1": 0.766,
+      "threshold": 48,
+      "ndcg_at_5": 0.941
+    },
+    "skills_overlap_v1": {
+      "mae": 10.71,
+      "rmse": 13.16,
+      "spearman": 0.896,
+      "precision": 0.789,
+      "recall": 0.992,
+      "f1": 0.879,
+      "threshold": 44,
+      "ndcg_at_5": 0.969
+    },
+    "weighted_formula": {
+      "mae": 10.59,
+      "rmse": 13.88,
+      "spearman": 0.867,
+      "precision": 0.8,
+      "recall": 0.926,
+      "f1": 0.858,
+      "threshold": 58,
+      "ndcg_at_5": 0.97
+    },
+    "weighted_suggested_weights": {
+      "mae": 8.85,
+      "rmse": 11.78,
+      "spearman": 0.9,
+      "precision": 0.82,
+      "recall": 0.942,
+      "f1": 0.877,
+      "threshold": 52,
+      "ndcg_at_5": 0.974
+    },
+    "random_forest": {
+      "mae": 7.4,
+      "rmse": 10.21,
+      "spearman": 0.919,
+      "precision": 0.865,
+      "recall": 0.95,
+      "f1": 0.906,
+      "threshold": 58,
+      "ndcg_at_5": 0.977
+    },
+    "gradient_boosting": {
+      "mae": 7.51,
+      "rmse": 10.36,
+      "spearman": 0.912,
+      "precision": 0.825,
+      "recall": 0.975,
+      "f1": 0.894,
+      "threshold": 51,
+      "ndcg_at_5": 0.975
+    }
+  },
+  "featureImportances": {
+    "random_forest": {
+      "req_coverage": 0.161,
+      "nice_coverage": 0.006,
+      "skills_value": 0.67,
+      "exp_years": 0.073,
+      "exp_required": 0.014,
+      "exp_value": 0.008,
+      "edu_rank": 0.009,
+      "edu_required": 0.008,
+      "edu_value": 0.013,
+      "tfidf_similarity": 0.037
+    },
+    "gradient_boosting": {
+      "req_coverage": 0.221,
+      "nice_coverage": 0.001,
+      "skills_value": 0.633,
+      "exp_years": 0.08,
+      "exp_required": 0.011,
+      "exp_value": 0.006,
+      "edu_rank": 0.005,
+      "edu_required": 0.004,
+      "edu_value": 0.006,
+      "tfidf_similarity": 0.033
+    }
+  },
+  "features": [
+    "req_coverage",
+    "nice_coverage",
+    "skills_value",
+    "exp_years",
+    "exp_required",
+    "exp_value",
+    "edu_rank",
+    "edu_required",
+    "edu_value",
+    "tfidf_similarity"
+  ],
+  "trainRows": 720,
+  "testRows": 240
+}

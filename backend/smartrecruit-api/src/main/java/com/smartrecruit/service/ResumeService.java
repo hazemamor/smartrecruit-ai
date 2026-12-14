@@ -25,6 +25,10 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.UUID;
 
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.text.PDFTextStripper;
+
 /**
  * Stockage privé des CV : type réel vérifié (signature %PDF-), nom de stockage aléatoire,
  * dossier hors web, autorisation vérifiée à chaque téléchargement (cf. cahier des charges 8.2).
@@ -100,6 +104,22 @@ public class ResumeService {
         if (!p.startsWith(root) || !Files.isReadable(p)) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Fichier introuvable.");
         audit.log(me.getEmail(), "RESUME_DOWNLOADED", "resume#" + id);
         return new Download(new FileSystemResource(p), r.getOriginalName());
+    }
+
+    /**
+     * Texte brut d'un CV (PDFBox), limité à maxChars. Aucun contrôle d'accès ici : l'appelant a déjà vérifié
+     * les droits sur la candidature. Retourne une chaîne vide pour un PDF scanné ou illisible (OCR non géré).
+     */
+    public String textOf(Resume r, int maxChars) {
+        if (r == null) return "";
+        Path p = root.resolve(r.getStoredName()).normalize();
+        if (!p.startsWith(root) || !Files.isReadable(p)) return "";
+        try (PDDocument doc = Loader.loadPDF(p.toFile())) {
+            String t = new PDFTextStripper().getText(doc).replaceAll("[ \\t]+", " ").trim();
+            return t.length() > maxChars ? t.substring(0, maxChars) : t;
+        } catch (IOException | RuntimeException e) {
+            return "";
+        }
     }
 
     private static String sanitize(String name) {
