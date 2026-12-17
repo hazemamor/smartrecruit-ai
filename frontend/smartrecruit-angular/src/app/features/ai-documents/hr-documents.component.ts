@@ -20,6 +20,7 @@ import { EmptyStateComponent } from '../../shared/empty-state.component';
     <div class="page" style="max-width:980px">
       <header class="page-head">
         <div>
+          <span class="eyebrow">BASE DE CONNAISSANCES</span>
           <h1>Documents RH</h1>
           <p>Base de connaissances de l'assistant : politiques, guides d'entretien, procédures et référentiels de compétences.</p>
         </div>

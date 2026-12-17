@@ -77,6 +77,7 @@ export class EvaluationDialogComponent {
     <div class="page" style="max-width:900px">
       <header class="page-head">
         <div>
+          <span class="eyebrow">ENTRETIENS</span>
           <h1>Entretiens</h1>
           <p>{{ auth.isStaff() ? 'Planifiez depuis la page Candidatures, évaluez ici.' : 'Retrouvez vos convocations.' }}</p>
         </div>

@@ -171,6 +171,18 @@ le nom du candidat, les e-mails, téléphones et liens sont retirés du texte av
 **Le jeu fourni est synthétique** : il valide la chaîne d'évaluation, pas la performance réelle. Réentraînez sur des paires annotées par des recruteurs avant tout usage sérieux.
 Tests : `cd ml-service && python -m pytest` (39 tests) et `mvn test` côté backend (`TextRedactorTest`, `MlClientTest`, `MlMatchingServiceTest`).
 
+### Tableau de bord avancé et notifications e-mail
+**Statistiques** (`/analytics`, administrateur et recruteur) : évolution des candidatures (par jour ou par semaine) avec comparaison à la période précédente,
+taux de progression et d'acceptation, parcours par statut, offres et compétences les plus demandées, entretiens, et **résultats du matching ML** (couverture,
+répartition des scores, moyenne par offre et par statut, versions du modèle). Un recruteur ne voit que ses offres, un administrateur toute la plateforme.
+Route : `GET /api/dashboard/analytics?days=30|90|180|365`. Les graphiques sont en SVG, sans bibliothèque externe.
+
+**Notifications e-mail** aux candidats : candidature reçue, changement de statut (en examen, retenue, entretien, acceptée, refusée), entretien planifié ou annulé.
+Les e-mails partent après validation de la transaction, en tâche de fond : une panne SMTP n'empêche jamais un recruteur de changer un statut. Ils ne contiennent jamais
+de score IA, de note ni de motif. Chaque tentative est tracée dans `notification_logs` (sans adresse ni contenu). Par défaut, tout arrive dans **Mailpit**
+(`http://localhost:8025`) ; pour de vrais envois, renseignez `MAIL_*` dans `.env`. `NOTIFY_REJECTION=false` désactive l'envoi automatique des refus.
+Tests : `NotificationServiceTest`, `EmailTemplatesTest`, `AnalyticsCalculatorTest`.
+
 ## Variables d'environnement
 Voir `.env.example`. Ne commitez jamais `.env`, les CV réels ni les secrets.
 

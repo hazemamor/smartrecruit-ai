@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { AiStatus, Application, ApplicationStatus, ChatMessage, ChatResponse, ChatSession, Dashboard, HrDocument, PendingAction, RagAnswer, Interview, InterviewStatus, Job, JobMatching, JobRequest, MatchingResult, MlStatus, Page, Resume, Role, User } from '../models';
+import { Analytics, AiStatus, Application, ApplicationStatus, ChatMessage, ChatResponse, ChatSession, Dashboard, HrDocument, PendingAction, RagAnswer, Interview, InterviewStatus, Job, JobMatching, JobRequest, MatchingResult, MlStatus, Page, Resume, Role, User } from '../models';
 
 type Query = Record<string, string | number | null | undefined>;
 
@@ -83,6 +83,9 @@ export class ApiService {
     return this.http.post<HrDocument>('/api/ai/documents', fd);
   }
   deleteHrDocument(id: number) { return this.http.delete<void>(`/api/ai/documents/${id}`); }
+
+  // Tableau de bord avancé (administrateurs et recruteurs)
+  analytics(days: number) { return this.http.get<Analytics>('/api/dashboard/analytics', { params: { days } }); }
 
   // Matching CV / offre (service ML, administrateurs et recruteurs)
   mlStatus() { return this.http.get<MlStatus>('/api/ai/ml/status'); }

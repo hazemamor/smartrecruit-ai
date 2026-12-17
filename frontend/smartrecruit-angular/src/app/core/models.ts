@@ -77,3 +77,23 @@ export interface MlStatus {
   reachable: boolean; engine?: string; modelVersion?: string; similarityReference?: number; tfidfFitted: boolean;
   weights: Record<string, number>; metrics: Record<string, any>; notes: string[];
 }
+
+// ---- Tableau de bord avancé ----
+export interface LabelValue { label: string; value: number; }
+export interface TimePoint { label: string; value: number; }
+export interface Kpi { value: number; previous: number; deltaPct?: number | null; }
+export interface AnalyticsKpis {
+  newApplications: Kpi; totalApplications: number; progressRatePct?: number | null; acceptanceRatePct?: number | null;
+  interviewsPlanned: number; interviewsCompleted: number; averageInterviewScore?: number | null;
+}
+export interface MlAnalytics {
+  analyzed: number; totalApplications: number; coveragePct: number; averageScore?: number | null; medianScore?: number | null;
+  notEvaluable: number; distribution: { label: string; count: number }[]; averageByJob: LabelValue[];
+  averageByStatus: LabelValue[]; modelVersions: LabelValue[];
+}
+export interface NotificationStats { sent: number; failed: number; skipped: number; byType: LabelValue[]; }
+export interface Analytics {
+  days: number; bucket: 'DAY' | 'WEEK'; generatedAt: string; kpis: AnalyticsKpis;
+  applicationsOverTime: TimePoint[]; interviewsOverTime: TimePoint[]; funnel: LabelValue[];
+  topJobs: LabelValue[]; topSkills: LabelValue[]; ml: MlAnalytics; notifications?: NotificationStats | null;
+}

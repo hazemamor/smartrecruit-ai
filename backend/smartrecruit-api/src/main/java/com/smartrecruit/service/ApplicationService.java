@@ -15,7 +15,9 @@ import com.smartrecruit.repository.ResumeRepository;
 import com.smartrecruit.repository.UserRepository;
 import com.smartrecruit.security.Access;
 import jakarta.persistence.criteria.Predicate;
+import com.smartrecruit.notification.NotificationEvents;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -37,6 +39,7 @@ public class ApplicationService {
     private final ResumeRepository resumes;
     private final UserRepository users;
     private final AuditService audit;
+    private final ApplicationEventPublisher events;
 
     @Transactional
     public ApplicationDto create(User me, ApplicationRequest r) {
@@ -58,6 +61,7 @@ public class ApplicationService {
                 .candidate(users.getReferenceById(me.getId())).job(job).resume(resume)
                 .coverLetter(r.coverLetter() == null || r.coverLetter().isBlank() ? null : r.coverLetter().trim())
                 .status(ApplicationStatus.SUBMITTED).build());
+        events.publishEvent(new NotificationEvents.ApplicationSubmitted(a.getId()));   // e-mail « candidature reçue » après validation
         return Mappers.application(a);
     }
 
@@ -87,8 +91,10 @@ public class ApplicationService {
             Access.requireOwnerOrAdmin(a.getJob().getCreatedBy().getId(), me);
             if (next == ApplicationStatus.WITHDRAWN) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Seul le candidat peut retirer sa candidature.");
         }
+        ApplicationStatus previous = a.getStatus();
         a.setStatus(next);
         audit.log(me.getEmail(), "APPLICATION_STATUS_" + next, "application#" + id);
+        if (previous != next) events.publishEvent(new NotificationEvents.ApplicationStatusChanged(id, previous, next));
         return Mappers.application(a);
     }
 }
