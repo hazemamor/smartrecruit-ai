@@ -17,6 +17,7 @@ import { errorMessage, fileSize } from '../../core/util';
     <div class="page" style="max-width:820px">
       <header class="page-head">
         <div>
+          <span class="eyebrow">MON ESPACE</span>
           <h1>Mes CV</h1>
           <p>Déposez votre CV au format PDF (5 Mo maximum). Chaque dépôt crée une nouvelle version.</p>
         </div>

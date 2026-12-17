@@ -50,6 +50,19 @@ services:
       APP_ML_BASEURL: http://ml-service:8000
       APP_ML_APIKEY: ${ML_API_KEY:-}
       APP_ML_TIMEOUTSECONDS: ${ML_TIMEOUT_SECONDS:-20}
+      # --- Notifications e-mail aux candidats : par défaut vers Mailpit (boîte de test, interface http://localhost:8025) ---
+      SPRING_MAIL_HOST: ${MAIL_HOST:-mailpit}
+      SPRING_MAIL_PORT: ${MAIL_PORT:-1025}
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: ${MAIL_STARTTLS:-false}
+      MANAGEMENT_HEALTH_MAIL_ENABLED: "false"   # un SMTP arrêté ne doit pas rendre l'API « malade »
+      APP_NOTIFICATIONS_ENABLED: ${NOTIFICATIONS_ENABLED:-true}
+      APP_NOTIFICATIONS_FROM: ${MAIL_FROM:-SmartRecruit <no-reply@smartrecruit.local>}
+      APP_NOTIFICATIONS_FRONTENDURL: ${FRONTEND_URL:-http://localhost:4200}
+      APP_NOTIFICATIONS_TIMEZONE: ${APP_TIMEZONE:-Africa/Tunis}
+      APP_NOTIFICATIONS_NOTIFYREJECTION: ${NOTIFY_REJECTION:-true}
     # Permet aussi d'atteindre un Ollama installé sur la machine hôte : LLM_BASE_URL=http://host.docker.internal:11434
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -57,6 +70,15 @@ services:
       - "8081:8081"
     volumes:
       - ./storage:/data/storage
+
+  # --- Boîte mail de test : reçoit tous les e-mails sans rien envoyer à l'extérieur ---
+  # Interface web : http://localhost:8025. En production, renseignez MAIL_HOST / MAIL_PORT / MAIL_USERNAME / MAIL_PASSWORD dans .env.
+  mailpit:
+    image: axllent/mailpit
+    container_name: smartrecruit-mail
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
 
   # --- Matching ML (Phase 8) : microservice Python / FastAPI / scikit-learn ---
   # Le modèle (TF-IDF + évaluation) est entraîné pendant le build de l'image. Exposé en local uniquement (Swagger : /docs).

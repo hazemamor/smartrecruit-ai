@@ -27,6 +27,7 @@ import { EmptyStateComponent } from '../../shared/empty-state.component';
     <div class="page">
       <header class="page-head">
         <div>
+          <span class="eyebrow">OUTILS INTELLIGENTS</span>
           <h1>Matching CV / offre</h1>
           <p>Un indicateur pour vous aider à examiner les candidatures. Vous gardez la décision.</p>
         </div>
@@ -76,7 +77,7 @@ import { EmptyStateComponent } from '../../shared/empty-state.component';
                   <span class="rank">{{ i + 1 }}</span>
                   <span class="who">
                     <b>{{ r.candidateName }}</b>
-                    <small>{{ r.skills.requiredMissing.length ? 'Manque : ' + r.skills.requiredMissing.join(', ') : 'Toutes les compétences obligatoires trouvées' }}</small>
+                    <small>{{ r.score == null ? 'CV non analysable : texte insuffisant' : (r.skills.requiredMissing.length ? 'Manque : ' + r.skills.requiredMissing.join(', ') : 'Toutes les compétences obligatoires trouvées') }}</small>
                   </span>
                   <span class="score">
                     @if (r.score != null) {

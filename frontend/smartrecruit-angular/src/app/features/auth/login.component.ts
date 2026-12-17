@@ -15,17 +15,20 @@ import { AuthLayoutComponent } from '../../shared/auth-layout.component';
   imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, AuthLayoutComponent],
   template: `
     <app-auth-layout>
-      <h2>Connexion</h2>
+      <span class="mini">RAVI DE VOUS REVOIR</span>
+      <h2>Connectez-vous à votre espace</h2>
       <p class="muted">Accédez à votre espace de recrutement.</p>
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         @if (error()) { <div class="form-error" role="alert">{{ error() }}</div> }
         <mat-form-field>
           <mat-label>Adresse e-mail</mat-label>
+          <mat-icon matPrefix>mail_outline</mat-icon>
           <input matInput type="email" formControlName="email" autocomplete="username">
           @if (form.controls.email.touched && form.controls.email.invalid) { <mat-error>Saisissez une adresse e-mail valide.</mat-error> }
         </mat-form-field>
         <mat-form-field>
           <mat-label>Mot de passe</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
           <input matInput [type]="hide() ? 'password' : 'text'" formControlName="password" autocomplete="current-password">
           <button mat-icon-button matSuffix type="button" (click)="hide.set(!hide())" [attr.aria-label]="hide() ? 'Afficher le mot de passe' : 'Masquer le mot de passe'">
             <mat-icon>{{ hide() ? 'visibility' : 'visibility_off' }}</mat-icon>

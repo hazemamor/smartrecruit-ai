@@ -84,6 +84,7 @@ export class ScheduleDialogComponent {
     <div class="page">
       <header class="page-head">
         <div>
+          <span class="eyebrow">SUIVI DES CANDIDATURES</span>
           <h1>{{ auth.isStaff() ? 'Candidatures' : 'Mes candidatures' }}</h1>
           <p>{{ auth.isStaff() ? 'Suivez chaque dossier et prenez vos décisions.' : 'Suivez l\\'avancement de chacune de vos candidatures.' }}</p>
         </div>

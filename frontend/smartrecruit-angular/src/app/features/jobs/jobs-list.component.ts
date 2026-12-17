@@ -26,6 +26,7 @@ import { StatusChipComponent } from '../../shared/status-chip.component';
     <div class="page">
       <header class="page-head">
         <div>
+          <span class="eyebrow">OFFRES D'EMPLOI</span>
           <h1>{{ auth.isStaff() ? 'Offres' : 'Offres d\\'emploi' }}</h1>
           <p>{{ auth.isStaff() ? 'Créez, publiez et clôturez vos offres.' : 'Trouvez le poste qui vous correspond.' }}</p>
         </div>
@@ -61,7 +62,7 @@ import { StatusChipComponent } from '../../shared/status-chip.component';
           </app-empty-state>
         </div>
       } @else {
-        <div class="panel">
+        <div class="job-grid">
           @for (j of jobs(); track j.id) {
             <a class="job-row" [routerLink]="['/jobs', j.id]">
               <div>

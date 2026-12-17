@@ -33,6 +33,7 @@ const SUGGESTIONS = [
     <div class="page" style="max-width:1180px">
       <header class="page-head">
         <div>
+          <span class="eyebrow">OUTILS INTELLIGENTS</span>
           <h1>Assistant IA</h1>
           <p>Aide à la décision : l'assistant consulte vos données avec vos droits et ne décide jamais à votre place.</p>
         </div>
